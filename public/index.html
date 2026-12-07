@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAGiC project</title>
+<meta name="description" content="Companion page for AGU26 poster GC13H-0831: methods, results, limitations, data and code for the open-source MAGiC system for statewide cropland soil carbon and greenhouse gas inventories and scenarios.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111827;--muted:#4B5563;--rule:#D1D5DB;--paper:#FFFFFF;--blue:#1D5FA8;--blue-d:#164C88;--green:#2F7D3A;--green-bg:#E4F2E5;--blue-bg:#E1ECF8;--purple:#45256F;--purple-bg:#EEE8F7;--todo:#FFF4C2}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#E5E7EB;--muted:#9CA3AF;--rule:#374151;--paper:#0F1419;--blue:#7FB0E8;--blue-d:#9CC3F0;--green:#7CC487;--green-bg:#18301C;--blue-bg:#16263A;--purple:#C7B2E8;--purple-bg:#2A2140;--todo:#4A3F10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Inter,"Helvetica Neue",Arial,sans-serif}
+main{max-width:980px;margin:0 auto;padding:40px 16px 80px}
+a{color:var(--blue)}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.12;letter-spacing:-0.02em;margin:8px 0 12px;font-weight:800}
+h2{font-size:24px;margin:48px 0 12px;padding-top:16px;border-top:3px solid var(--ink);letter-spacing:-0.01em}
+h3{font-size:18px;margin:24px 0 6px}
+.meta{font-size:14px;font-weight:600;color:var(--muted)}
+.meta b{color:var(--blue)}
+.authors{font-size:15px;color:var(--muted)}
+.lead{font-size:20px;line-height:1.45;font-weight:600;color:var(--blue-d);margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{padding:14px 16px;border-radius:8px}
+.card h3{margin:0 0 4px}
+.mon{background:var(--green-bg)}.mod{background:var(--blue-bg)}.prod{background:var(--purple-bg)}
+figure{margin:16px 0}
+figure img{display:block;width:100%;height:auto;background:#fff;border-radius:6px}
+figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.todo{background:var(--todo);padding:0 4px;border-radius:3px}
+ul{padding-left:20px}
+li{margin:4px 0}
+.small{font-size:14px;color:var(--muted)}
+.btn{display:inline-block;padding:8px 14px;border:2px solid var(--blue);border-radius:6px;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+table tbody th{font-weight:650;text-align:left;vertical-align:top;width:20%}td.resources{width:19%}.resources a{display:inline-block;margin:0 .7em .25em 0}
+@media(max-width:720px){table,tbody,tr,td,tbody th{display:block}table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tbody tr{border-bottom:1px solid var(--rule);padding:.85em 0}table tbody th,table tbody td{width:auto;border:0;padding:.12em 0}.resources{margin-top:.3em}}
+</style>
+</head>
+<body>
+<main><h1
+id="modeling-and-analysis-of-greenhouse-gases-in-croplands-magic">Modeling
+and Analysis of Greenhouse gases in Croplands (MAGiC)</h1>
+<h2 id="about">About</h2>
+<p>MAGiC combines agricultural monitoring and biogeochemical modeling to estimate soil organic carbon (SOC) stocks and greenhouse gas fluxes from California croplands. Developed for the California Air Resources Board, the system supports both reconstructing historical inventories as new observations become available and exploring how future crop choices, management practices and climate affect carbon storage and emissions.</p>
+<p>Farm management varies from field to field, and detailed records are difficult to obtain statewide. MAGiC combines satellite observations of seasonal crop growth with crop maps, weather and agronomic data to infer field histories, including planting, harvest, irrigation, tillage and fertilizer application. These histories supply timed events to the SIPNET ecosystem model. SIPNET simulates how those events change carbon, nitrogen and water in plants and soils, including the processes that produce nitrous oxide and methane.</p>
+<p>The Predictive Ecosystem Analyzer (PEcAn) organizes model inputs and supports calibration against field observations. At each representative site, PEcAn runs an ensemble of SIPNET simulations. Each member uses one combination of model parameters, weather, initial conditions and management inputs. MAGiC downscales the results to fields and sums field totals within each member. The spread across those totals carries shared uncertainty into county and statewide estimates.</p>
+<p>The 2016–2023 inventory covers 385,234 fields across 3.49 million hectares. Projections through 2045 use prescribed crop transitions and practice adoption under alternative management and climate scenarios. Researchers can trace an inventory estimate back to its inputs and rerun the analysis with different assumptions. Applying MAGiC elsewhere requires local crop maps, management calendars and weather data, along with field observations to evaluate the model.</p>
+<h2 id="code-and-documentation">Code and documentation</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+<th>Resources</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">PEcAn</th><td>Ecological bioinformatics toolbox for model calibration, data
+assimilation and analysis workflows</td><td class="resources"><a
+href="https://github.com/PecanProject/pecan">Code</a> <a
+href="https://pecanproject.github.io/pecan-documentation/latest/">Docs</a></td></tr>
+<tr><th scope="row">SIPNET</th><td>Ecosystem model for coupled carbon, water, nitrogen and trace gas
+(N2O, CH4) dynamics, with event based management</td><td class="resources"><a
+href="https://github.com/PecanProject/sipnet">Code</a> <a href="https://pecanproject.github.io/sipnet/">Docs</a></td></tr>
+<tr><th scope="row">Management monitoring</th><td>Field level crop identity and management events: planting, harvest,
+phenology, tillage, fertilization, organic amendments and
+irrigation</td><td class="resources"><a
+href="https://github.com/PecanProject/pecan/tree/develop/modules/data.remote">Code</a> <a
+href="https://github.com/PecanProject/pecan/tree/develop/modules/data.remote/inst/ccmmf/documentation/sessions">Docs</a></td></tr>
+<tr><th scope="row">Calibration</th><td>Calibration of SIPNET soil carbon parameters against a long term
+field trial, and a benchmark of modeled management effects against the
+published literature</td><td class="resources"><a
+href="https://github.com/ccmmf/calibration">Code</a> <a href="https://ccmmf.github.io/calibration/">Docs</a></td></tr>
+<tr><th scope="row">Calibration and validation data</th><td>Site measurements of soil carbon and greenhouse gas fluxes, and
+practice effects synthesized from the published literature</td><td class="resources"><a
+href="https://github.com/ccmmf/cal-val-data">Code</a> <a href="https://ccmmf.github.io/cal-val-data/">Docs</a></td></tr>
+<tr><th scope="row">Uncertainty</th><td>Local and global sensitivity analyses of modeled soil carbon and
+nitrous oxide, and local sensitivity of methane at design points with
+rice history</td><td class="resources"><a
+href="https://github.com/ccmmf/uncertainty">Code</a> <a href="https://ccmmf.github.io/uncertainty/">Docs</a></td></tr>
+<tr><th scope="row">Downscaling</th><td>Historical inventory (2016-2023) of soil carbon, aboveground
+biomass, nitrous oxide and methane for California cropland at field and
+county scale, and scenario projections to 2045</td><td class="resources"><a
+href="https://github.com/ccmmf/downscaling">Code</a> <a href="https://ccmmf.github.io/downscaling/">Docs</a></td></tr>
+<tr><th scope="row">caladaptaer</th><td>R access to the Cal-Adapt Analytics Engine downscaled CMIP6 climate
+projections</td><td class="resources"><a
+href="https://github.com/ccmmf/caladaptaer">Code</a> <a
+href="https://lebauerapproach.github.io/caladaptaer/">Docs</a></td></tr>
+</tbody>
+</table>
+<h2 id="people">People</h2>
+<ul>
+<li>Chris Black, Pools and Fluxes LLC</li>
+<li>David LeBauer, The LeBauer Approach LLC and The University of
+Arizona</li>
+<li>Mike Dietze, Boston University</li>
+<li>Rob Kooper, University of Illinois and National Center for
+Supercomputing Applications</li>
+<li>Akash BV, The LeBauer Approach</li>
+<li>Aritra Dey, The LeBauer Approach</li>
+<li>Sarah Kanee, Boston University</li>
+<li>Ananya Kulkarni, Boston University</li>
+<li>Charlotte Malmborg, Boston University</li>
+<li>Henry Priest, National Center for Supercomputing Applications</li>
+<li>Alexey Shiklomanov, Yale Center for Geospatial Solutions</li>
+<li>Mike Longfritz</li>
+<li>Shawn Serbin, NASA</li>
+</ul>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>The California Air Resources Board funded MAGiC under agreement 23ISD006. The team ran simulations on Delta at the National Center for Supercomputing Applications through ACCESS allocation EVE250015.</p>
+<h2 id="contributing">Contributing</h2>
+<p>Feel free to reach out directly to team members, through our <a
+href="https://github.com/orgs/ccmmf/discussions">GitHub Discussions</a>,
+or read our <a
+href="https://github.com/ccmmf/.github/blob/main/CONTRIBUTING.md">Contributing
+Guidelines</a>.</p>
+<h2 id="licenses-and-copyright">Licenses and Copyright</h2>
+<p>A central focus of this project is to generate open source software
+and open data that will enable transparency while facilitating reuse,
+collaboration, and derivative works. To this end, we release our works
+under the following licenses:</p>
+<ul>
+<li>Software: <a href="https://opensource.org/license/bsd-3-clause">BSD
+3-Clause</a></li>
+<li>Writing: <a
+href="https://creativecommons.org/licenses/by/4.0/">CC-BY</a></li>
+<li>Data Products: Public domain (<a
+href="https://creativecommons.org/public-domain/cc0/">CC0</a>).</li>
+</ul>
+<p>If any MAGiC software repositories, data products, or documentation
+are missing a LICENSE file or if their terms of use are unclear, please
+let us know. For any questions about the terms of use, feel free to <a
+href="https://github.com/orgs/ccmmf/discussions">start a discussion</a>
+or contact a team lead.</p>
+</main></body></html>
